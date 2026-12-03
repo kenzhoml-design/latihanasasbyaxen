@@ -1,0 +1,2425 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nusantara Belajar — SMP Kelas 7 (Semester 1 & 2)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,600;0,700;1,600&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-paper: #FAF6EE;
+      --bg-card: #FFFFFF;
+      --bg-soft: #F3ECE0;
+      --ink-main: #1F2933;
+      --ink-muted: #52606D;
+      --primary: #1B6B3A;
+      --primary-light: #E6F4EC;
+      --primary-dark: #124A27;
+      --accent-warm: #D96B27;
+      --accent-warm-light: #FFF0E5;
+      --accent-gold: #E09F1F;
+      --accent-gold-light: #FEF7E0;
+      --accent-blue: #1D5B9B;
+      --accent-blue-light: #E8F2FC;
+      --border-color: #DFD5C5;
+      --danger: #C83E3B;
+      --danger-light: #FDECEA;
+      --shadow-sm: 0 2px 6px rgba(31, 41, 51, 0.06);
+      --shadow-md: 0 6px 18px rgba(31, 41, 51, 0.09);
+      --radius-md: 12px;
+      --radius-lg: 16px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      max-width: 100%;
+      overflow-x: hidden;
+      background-color: var(--bg-paper);
+      color: var(--ink-main);
+      font-family: 'Nunito', sans-serif;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Subtle notebook grid texture */
+    body {
+      background-image: radial-gradient(#D8CEBE 0.75px, transparent 0.75px);
+      background-size: 20px 20px;
+    }
+
+    h1, h2, h3, .serif-title {
+      font-family: 'Lora', serif;
+      color: var(--ink-main);
+      word-wrap: break-word;
+      overflow-wrap: break-word;
+    }
+
+    /* Sticky Top Header - strictly contained */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 2px solid var(--border-color);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .topbar-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .brand-badge {
+      width: 44px;
+      height: 44px;
+      flex-shrink: 0;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--primary), #2A8C4F);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 1.25rem;
+      box-shadow: 0 3px 8px rgba(27, 107, 58, 0.25);
+    }
+
+    .brand-text h1 {
+      font-size: 1.18rem;
+      line-height: 1.2;
+      color: var(--primary-dark);
+    }
+
+    .brand-text span {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--accent-warm);
+    }
+
+    .top-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .nav-pill {
+      border: 1.5px solid var(--border-color);
+      background: var(--bg-soft);
+      color: var(--ink-main);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+
+    .nav-pill:hover {
+      border-color: var(--primary);
+      background: var(--primary-light);
+      color: var(--primary-dark);
+    }
+
+    .nav-pill.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+      box-shadow: 0 3px 8px rgba(27, 107, 58, 0.25);
+    }
+
+    .nav-pill.settings-btn {
+      background: var(--accent-warm-light);
+      border-color: #F2C4A7;
+      color: #9A4411;
+    }
+
+    .nav-pill.settings-btn.active,
+    .nav-pill.settings-btn:hover {
+      background: var(--accent-warm);
+      border-color: var(--accent-warm);
+      color: #fff;
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    /* Vibrant Welcome Banner */
+    .hero-banner {
+      background: linear-gradient(125deg, #1B6B3A 0%, #248248 55%, #D96B27 100%);
+      color: #FFFFFF;
+      border-radius: var(--radius-lg);
+      padding: 22px 26px;
+      margin-bottom: 22px;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .hero-copy {
+      flex: 1 1 480px;
+      min-width: 0;
+    }
+
+    .hero-copy h2 {
+      color: #FFFFFF;
+      font-size: 1.45rem;
+      margin-bottom: 6px;
+    }
+
+    .hero-copy p {
+      font-size: 0.95rem;
+      color: rgba(255, 255, 255, 0.94);
+    }
+
+    .hero-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .stat-chip {
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      border-radius: 12px;
+      padding: 10px 14px;
+      text-align: center;
+      min-width: 95px;
+    }
+
+    .stat-chip strong {
+      display: block;
+      font-size: 1.25rem;
+      font-weight: 800;
+      line-height: 1.1;
+    }
+
+    .stat-chip small {
+      font-size: 0.75rem;
+      opacity: 0.92;
+    }
+
+    /* Precision 2-Column Layout */
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: 330px minmax(0, 1fr);
+      gap: 22px;
+      align-items: start;
+    }
+
+    @media (max-width: 920px) {
+      .workspace-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    /* Card Panels */
+    .panel {
+      background: var(--bg-card);
+      border: 1.5px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+      width: 100%;
+      min-width: 0;
+    }
+
+    .panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+      border-bottom: 2px dashed var(--border-color);
+    }
+
+    .panel-header h3 {
+      font-size: 1.1rem;
+      color: var(--primary-dark);
+    }
+
+    /* Semester Tabs */
+    .sem-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      background: var(--bg-soft);
+      padding: 5px;
+      border-radius: 10px;
+      margin-bottom: 14px;
+    }
+
+    .sem-btn {
+      border: none;
+      background: transparent;
+      padding: 7px 6px;
+      border-radius: 8px;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 700;
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .sem-btn.active {
+      background: #FFFFFF;
+      color: var(--primary-dark);
+      box-shadow: 0 2px 5px rgba(0,0,0,0.08);
+    }
+
+    /* Subject List */
+    .subject-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .subject-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border-color);
+      background: #FFFDF9;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      text-align: left;
+      width: 100%;
+    }
+
+    .subject-item:hover {
+      border-color: var(--primary);
+      background: var(--primary-light);
+    }
+
+    .subject-item.active {
+      border-color: var(--primary);
+      background: var(--primary-light);
+      box-shadow: inset 4px 0 0 var(--primary);
+    }
+
+    .subj-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .subj-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.95rem;
+      flex-shrink: 0;
+    }
+
+    .subj-title {
+      font-weight: 800;
+      font-size: 0.92rem;
+      color: var(--ink-main);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .subj-sub {
+      font-size: 0.76rem;
+      color: var(--ink-muted);
+    }
+
+    .badge-pill {
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--accent-gold-light);
+      color: #8A5D00;
+      flex-shrink: 0;
+    }
+
+    /* Topic Checkboxes */
+    .topic-box {
+      background: var(--bg-soft);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 16px;
+    }
+
+    .topic-box-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: var(--ink-main);
+    }
+
+    .link-btn {
+      background: none;
+      border: none;
+      color: var(--primary);
+      font-weight: 800;
+      font-size: 0.78rem;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+
+    .topic-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      max-height: 230px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    .topic-label {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 0.84rem;
+      background: #FFFFFF;
+      padding: 7px 10px;
+      border-radius: 8px;
+      border: 1px solid #E5DEC9;
+      cursor: pointer;
+    }
+
+    .topic-label input[type="checkbox"] {
+      margin-top: 3px;
+      accent-color: var(--primary);
+      flex-shrink: 0;
+    }
+
+    /* Controls */
+    .control-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .field-group label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--ink-muted);
+      margin-bottom: 4px;
+    }
+
+    .field-group select {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1.5px solid var(--border-color);
+      background: #FFFFFF;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 700;
+      font-size: 0.86rem;
+      color: var(--ink-main);
+    }
+
+    .btn-generate {
+      width: 100%;
+      padding: 13px 16px;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--accent-warm), #E5812B);
+      color: #FFFFFF;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 800;
+      font-size: 0.96rem;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(217, 107, 39, 0.3);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .btn-generate:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 16px rgba(217, 107, 39, 0.38);
+    }
+
+    /* Main Content Area */
+    .quiz-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--bg-soft);
+      padding: 14px 16px;
+      border-radius: 12px;
+      margin-bottom: 18px;
+      border: 1px solid var(--border-color);
+    }
+
+    .seed-info {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.82rem;
+    }
+
+    .tag-code {
+      font-family: monospace;
+      font-weight: 700;
+      background: #FFFFFF;
+      border: 1px solid var(--border-color);
+      padding: 3px 8px;
+      border-radius: 6px;
+      color: var(--primary-dark);
+    }
+
+    .toolbar-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .btn-sec {
+      padding: 7px 12px;
+      border-radius: 8px;
+      border: 1.5px solid var(--border-color);
+      background: #FFFFFF;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 700;
+      font-size: 0.82rem;
+      color: var(--ink-main);
+      cursor: pointer;
+      transition: 0.15s;
+    }
+
+    .btn-sec:hover {
+      border-color: var(--primary);
+      color: var(--primary-dark);
+      background: var(--primary-light);
+    }
+
+    /* Question Cards */
+    .question-list {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .q-card {
+      background: #FFFFFF;
+      border: 1.5px solid var(--border-color);
+      border-left: 5px solid var(--primary);
+      border-radius: 14px;
+      padding: 18px 20px;
+      box-shadow: var(--shadow-sm);
+      width: 100%;
+      min-width: 0;
+    }
+
+    .q-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .q-num {
+      font-weight: 800;
+      font-size: 0.85rem;
+      color: var(--primary-dark);
+      background: var(--primary-light);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .q-topic-tag {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--accent-blue);
+      background: var(--accent-blue-light);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .q-text {
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--ink-main);
+      margin-bottom: 14px;
+      line-height: 1.65;
+      word-wrap: break-word;
+    }
+
+    .math-expr {
+      display: inline-block;
+      background: #F8F5EE;
+      border: 1px solid #E2D9C8;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-family: 'Lora', serif;
+      font-weight: 700;
+      color: #1A365D;
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    @media (max-width: 640px) {
+      .options-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .opt-btn {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      text-align: left;
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border-color);
+      background: #FFFDF9;
+      font-family: 'Nunito', sans-serif;
+      font-size: 0.93rem;
+      font-weight: 600;
+      color: var(--ink-main);
+      cursor: pointer;
+      transition: all 0.15s ease;
+      width: 100%;
+      min-width: 0;
+      word-wrap: break-word;
+    }
+
+    .opt-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: var(--primary-light);
+    }
+
+    .opt-letter {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--bg-soft);
+      font-weight: 800;
+      font-size: 0.82rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      color: var(--ink-main);
+    }
+
+    .opt-btn.selected {
+      border-color: var(--accent-blue);
+      background: var(--accent-blue-light);
+    }
+
+    .opt-btn.selected .opt-letter {
+      background: var(--accent-blue);
+      color: #fff;
+    }
+
+    .opt-btn.correct {
+      border-color: var(--primary);
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      font-weight: 800;
+    }
+
+    .opt-btn.correct .opt-letter {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .opt-btn.wrong {
+      border-color: var(--danger);
+      background: var(--danger-light);
+      color: #8E1F1D;
+    }
+
+    .opt-btn.wrong .opt-letter {
+      background: var(--danger);
+      color: #fff;
+    }
+
+    .explanation-box {
+      margin-top: 14px;
+      padding: 13px 15px;
+      border-radius: 10px;
+      background: var(--accent-gold-light);
+      border: 1px solid #F0D58C;
+      font-size: 0.9rem;
+      color: #4A3600;
+      display: none;
+    }
+
+    .explanation-box.visible {
+      display: block;
+    }
+
+    .explanation-box strong {
+      display: block;
+      margin-bottom: 4px;
+      color: #7A5200;
+    }
+
+    /* Exam Submit Bar */
+    .exam-footer {
+      margin-top: 20px;
+      padding: 16px;
+      background: var(--primary-light);
+      border: 1.5px solid #B7DFC6;
+      border-radius: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    /* Algebra Pocket Book Section */
+    .formula-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+    }
+
+    .formula-card {
+      background: #FFFDF9;
+      border: 1.5px solid var(--border-color);
+      border-top: 4px solid var(--accent-warm);
+      border-radius: 12px;
+      padding: 15px;
+    }
+
+    .formula-card h4 {
+      font-size: 0.98rem;
+      color: var(--accent-warm);
+      margin-bottom: 8px;
+    }
+
+    .formula-card ul {
+      padding-left: 18px;
+      font-size: 0.87rem;
+      color: var(--ink-main);
+    }
+
+    .formula-card li {
+      margin-bottom: 5px;
+    }
+
+    /* SETTINGS & DEVELOPER PROFILE SECTION - Strict Precision Box Model */
+    .settings-view {
+      display: none;
+    }
+
+    .settings-view.active {
+      display: block;
+    }
+
+    .settings-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      gap: 22px;
+      align-items: start;
+    }
+
+    @media (max-width: 860px) {
+      .settings-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .dev-profile-card {
+      background: linear-gradient(145deg, #FFFFFF 0%, #FFF7ED 100%);
+      border: 2px solid #E8C7A8;
+      border-radius: 16px;
+      padding: 24px;
+      text-align: center;
+      box-shadow: var(--shadow-md);
+      overflow: hidden;
+    }
+
+    .dev-avatar-frame {
+      width: 156px;
+      height: 156px;
+      margin: 0 auto 16px auto;
+      border-radius: 50%;
+      padding: 5px;
+      background: linear-gradient(135deg, var(--primary), var(--accent-warm), var(--accent-gold));
+      box-shadow: 0 8px 20px rgba(217, 107, 39, 0.25);
+    }
+
+    .dev-avatar-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 22%;
+      border-radius: 50%;
+      display: block;
+      background: #EAE2D3;
+    }
+
+    .dev-banner-text {
+      display: inline-block;
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      color: #FFFFFF;
+      font-weight: 800;
+      font-size: 1.05rem;
+      letter-spacing: 1.4px;
+      padding: 8px 20px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+      box-shadow: 0 4px 10px rgba(27, 107, 58, 0.25);
+    }
+
+    .dev-desc {
+      font-size: 0.9rem;
+      color: var(--ink-muted);
+      max-width: 420px;
+      margin: 0 auto 14px auto;
+    }
+
+    .setting-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .setting-row:last-child {
+      border-bottom: none;
+    }
+
+    .setting-row strong {
+      display: block;
+      font-size: 0.95rem;
+      color: var(--ink-main);
+    }
+
+    .setting-row small {
+      color: var(--ink-muted);
+      font-size: 0.82rem;
+    }
+
+    /* Footer */
+    .site-footer {
+      max-width: 1240px;
+      margin: 28px auto 24px auto;
+      padding: 16px 20px;
+      text-align: center;
+      font-size: 0.84rem;
+      color: var(--ink-muted);
+      border-top: 1.5px dashed var(--border-color);
+    }
+
+    @media print {
+      .topbar, .sidebar-col, .toolbar-btns, .exam-footer, .hero-banner, .site-footer {
+        display: none !important;
+      }
+      .workspace-grid {
+        display: block !important;
+      }
+      .explanation-box {
+        display: block !important;
+      }
+      body {
+        background: #fff !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation Bar -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-badge">K7</div>
+        <div class="brand-text">
+          <h1>Nusantara Belajar — Kelas 7</h1>
+          <span>Kurikulum Merdeka • Semester 1 & 2</span>
+        </div>
+      </div>
+
+      <nav class="top-actions" aria-label="Navigasi Utama">
+        <button class="nav-pill active" id="nav-latihan" onclick="switchTab('latihan')">📝 Latihan & Generator Soal</button>
+        <button class="nav-pill" id="nav-aljabar" onclick="switchTab('aljabar')">📐 Buku Saku Aljabar</button>
+        <button class="nav-pill settings-btn" id="nav-pengaturan" onclick="switchTab('pengaturan')">⚙️ Pengaturan & Pengembang</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero Banner -->
+    <section class="hero-banner">
+      <div class="hero-copy">
+        <h2>Belajar Mandiri, Bersemangat & Terukur!</h2>
+        <p>Pilih mata pelajaran dari Semester 1 hingga Semester 2, tentukan bab yang ingin dikuasai, dan hasilkan ribuan variasi soal baru secara otomatis tanpa pengulangan.</p>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-chip">
+          <strong id="stat-total-solved">0</strong>
+          <small>Soal Dijawab</small>
+        </div>
+        <div class="stat-chip">
+          <strong id="stat-accuracy">0%</strong>
+          <small>Akurasi</small>
+        </div>
+        <div class="stat-chip">
+          <strong>∞</strong>
+          <small>Variasi Soal</small>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 1: LATIHAN & GENERATOR SOAL -->
+    <section id="view-latihan" class="workspace-grid">
+      <!-- Left Sidebar: Subject & Topic Picker -->
+      <aside class="panel sidebar-col">
+        <div class="panel-header">
+          <h3>📚 Pilih Mata Pelajaran</h3>
+        </div>
+
+        <div class="sem-tabs" role="tablist">
+          <button class="sem-btn active" data-sem="all" onclick="filterSemester('all', this)">Semua</button>
+          <button class="sem-btn" data-sem="1" onclick="filterSemester('1', this)">Semester 1</button>
+          <button class="sem-btn" data-sem="2" onclick="filterSemester('2', this)">Semester 2</button>
+        </div>
+
+        <div class="subject-list" id="subject-list"></div>
+
+        <div class="topic-box">
+          <div class="topic-box-head">
+            <span>Pilih Bab / Sub-Materi</span>
+            <button type="button" class="link-btn" onclick="toggleAllTopics()">Pilih Semua</button>
+          </div>
+          <div class="topic-list" id="topic-list"></div>
+        </div>
+
+        <div class="control-row">
+          <div class="field-group">
+            <label for="q-count">Jumlah Soal</label>
+            <select id="q-count">
+              <option value="5">5 Soal</option>
+              <option value="10" selected>10 Soal</option>
+              <option value="15">15 Soal</option>
+              <option value="20">20 Soal</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label for="quiz-mode">Mode Belajar</label>
+            <select id="quiz-mode" onchange="renderQuestions()">
+              <option value="practice" selected>Latihan (Langsung Bahas)</option>
+              <option value="exam">Simulasi Ujian (Nilai Akhir)</option>
+            </select>
+          </div>
+        </div>
+
+        <button type="button" class="btn-generate" onclick="generateNewQuiz()">
+          ✨ Buat Paket Soal Baru (Acak)
+        </button>
+      </aside>
+
+      <!-- Right Column: Question Canvas -->
+      <div class="panel">
+        <div class="quiz-toolbar">
+          <div class="seed-info">
+            <strong id="active-subject-title" style="color: var(--primary-dark); font-size: 1rem;">Matematika — Aljabar Lengkap</strong>
+            <span class="tag-code" id="packet-code">PAKET #K7-0001</span>
+            <span class="tag-code" id="seed-code">SEED #000000</span>
+          </div>
+          <div class="toolbar-btns">
+            <button type="button" class="btn-sec" onclick="generateNewQuiz()">🔄 Acak Soal Baru</button>
+            <button type="button" class="btn-sec" onclick="revealAllExplanations()">💡 Kunci & Bahas</button>
+            <button type="button" class="btn-sec" onclick="window.print()">🖨️ Cetak LKS</button>
+          </div>
+        </div>
+
+        <div class="question-list" id="question-list"></div>
+
+        <div class="exam-footer" id="exam-footer" style="display:none;">
+          <div>
+            <strong id="exam-status-text">Selesaikan semua soal lalu klik periksa nilai.</strong>
+          </div>
+          <button type="button" class="btn-generate" style="width:auto; padding:10px 20px;" onclick="gradeExam()">
+            ✅ Selesai & Hitung Skor Ujian
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 2: BUKU SAKU ALJABAR LENGKAP -->
+    <section id="view-aljabar" class="panel" style="display:none;">
+      <div class="panel-header">
+        <h3>📐 Buku Saku Ringkasan Aljabar SMP Kelas 7 (8 Sub-Kompetensi)</h3>
+        <button type="button" class="btn-generate" style="width:auto; padding:9px 16px;" onclick="jumpToAlgebraPractice()">
+          Latihan Soal Aljabar Sekarang →
+        </button>
+      </div>
+
+      <div class="formula-grid">
+        <div class="formula-card">
+          <h4>1. Unsur & Bentuk Aljabar</h4>
+          <ul>
+            <li><strong>Variabel:</strong> Huruf pengganti bilangan yang belum diketahui (misal: <em>x, y, a, b</em>).</li>
+            <li><strong>Koefisien:</strong> Bilangan di depan variabel (pada <code>-7x + 4</code>, koefisien <em>x</em> adalah <code>-7</code>).</li>
+            <li><strong>Konstanta:</strong> Suku berupa angka tetap tanpa variabel (<code>+4</code>).</li>
+            <li><strong>Suku Sejenis:</strong> Suku dengan variabel & pangkat yang persis sama (<code>3x²</code> sejenis dengan <code>-5x²</code>).</li>
+          </ul>
+        </div>
+
+        <div class="formula-card">
+          <h4>2. Pemodelan Masalah Cerita</h4>
+          <ul>
+            <li>"3 kardus buku ditambah 5 buku" → <code>3x + 5</code></li>
+            <li>"Selisih dua kali umur Andi dan 4 tahun" → <code>2a - 4</code></li>
+            <li>"Keliling persegi panjang panjang (2x+3) dan lebar (x-1)" → <code>2((2x+3)+(x-1)) = 6x + 4</code></li>
+          </ul>
+        </div>
+
+        <div class="formula-card">
+          <h4>3. Substitusi Nilai Variabel</h4>
+          <ul>
+            <li>Ganti setiap variabel dengan angka yang diketahui menggunakan tanda kurung.</li>
+            <li>Contoh: Jika <code>x = -3</code>, maka <code>2x² - 4x + 1 = 2(-3)² - 4(-3) + 1 = 18 + 12 + 1 = 31</code>.</li>
+          </ul>
+        </div>
+
+        <div class="formula-card">
+          <h4>4. Penjumlahan & Pengurangan</h4>
+          <ul>
+            <li>Hanya suku sejenis yang bisa dijumlahkan/dikurangkan.</li>
+            <li><strong>Waspada Kata Kunci:</strong></li>
+            <li>"Kurangkan <strong>A dari B</strong>" artinya <code>B - A</code> (B ditulis di depan!).</li>
+            <li>"Kurangkan <strong>A oleh B</strong>" artinya <code>A - B</code>.</li>
+          </ul>
+        </div>
+
+        <div class="formula-card">
+          <h4>5. Perkalian & Identitas Istimewa</h4>
+          <ul>
+            <li><strong>Distributif:</strong> <code>a(b + c) = ab + ac</code></li>
+            <li><strong>Suku Dua (FOIL):</strong> <code>(x + a)(x + b) = x² + (a+b)x + ab</code></li>
+            <li><strong>Kuadrat Jumlah:</strong> <code>(a + b)² = a² + 2ab + b²</code></li>
+            <li><strong>Kuadrat Selisih:</strong> <code>(a - b)² = a² - 2ab + b²</code></li>
+            <li><strong>Selisih Kuadrat:</strong> <code>(a + b)(a - b) = a² - b²</code></li>
+          </ul>
+        </div>
+
+        <div class="formula-card">
+          <h4>6. Pembagian Bentuk Aljabar</h4>
+          <ul>
+            <li>Bagi koefisien dengan koefisien, kurangkan pangkat variabel yang sama: <code>aᵐ : aⁿ = aᵐ⁻ⁿ</code>.</li>
+            <li>Contoh: <code>(12x³y²) : (4xy) = 3x²y</code>.</li>
+          </ul>
+        </div>
+
+        <div class="formula-card">
+          <h4>7. Pemfaktoran Aljabar</h4>
+          <ul>
+            <li><strong>Faktor FPB:</strong> <code>6x² + 9x = 3x(2x + 3)</code></li>
+            <li><strong>Selisih Kuadrat:</strong> <code>x² - 25 = (x + 5)(x - 5)</code></li>
+            <li><strong>Kuadrat Sempurna / Trinomial:</strong> <code>x² + 7x + 12 = (x + 3)(x + 4)</code></li>
+          </ul>
+        </div>
+
+        <div class="formula-card">
+          <h4>8. PLSV & PtLSV (Persamaan & Pertidaksamaan)</h4>
+          <ul>
+            <li><strong>PLSV:</strong> Kalimat terbuka tanda <code>=</code> berpangkat satu. Contoh: <code>3x - 5 = 16 → 3x = 21 → x = 7</code>.</li>
+            <li><strong>PtLSV:</strong> Menggunakan tanda <code>&lt;, &gt;, ≤, ≥</code>. Jika dikali/dibagi bilangan <strong>negatif</strong>, tanda pertidaksamaan <strong>wajib dibalik</strong>!</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: PENGATURAN & PROFIL PENGEMBANG -->
+    <section id="view-pengaturan" class="settings-view">
+      <div class="settings-grid">
+        <!-- Left: Application Preferences -->
+        <div class="panel">
+          <div class="panel-header">
+            <h3>⚙️ Pengaturan Belajar & Tampilan</h3>
+          </div>
+
+          <div class="setting-row">
+            <div>
+              <strong>Ukuran Teks Soal</strong>
+              <small>Sesuaikan kenyamanan membaca di layar HP, tablet, atau laptop.</small>
+            </div>
+            <select id="font-size-select" onchange="changeFontSize(this.value)" style="padding:8px 12px; border-radius:8px; border:1.5px solid var(--border-color); font-weight:700;">
+              <option value="15px">Standar (Nyaman)</option>
+              <option value="16px" selected>Sedang (Rekomendasi)</option>
+              <option value="18px">Besar (Aksesibilitas)</option>
+            </select>
+          </div>
+
+          <div class="setting-row">
+            <div>
+              <strong>Reset Riwayat & Progres Belajar</strong>
+              <small>Hapus catatan jumlah soal terjawab dan akurasi yang tersimpan di browser.</small>
+            </div>
+            <button type="button" class="btn-sec" style="border-color:var(--danger); color:var(--danger);" onclick="resetProgress()">
+              🗑️ Reset Skor
+            </button>
+          </div>
+
+          <div class="setting-row">
+            <div>
+              <strong>Status Mesin Generator Soal</strong>
+              <small>Menggunakan pengacakan parametrik unik berbasis waktu & riwayat sesi agar soal tidak berulang.</small>
+            </div>
+            <span class="badge-pill" style="background:var(--primary-light); color:var(--primary-dark);">AKTIF • ANTI-DUPLIKAT</span>
+          </div>
+        </div>
+
+        <!-- Right: Developer Identity Card -->
+        <div class="dev-profile-card">
+          <div class="dev-avatar-frame">
+            <img src="assets/developer-axen.png" alt="Foto Pengembang AXEN" />
+          </div>
+          <div class="dev-banner-text">DEVELOPER IS AXEN</div>
+          <h3 style="font-size:1.2rem; margin-bottom:6px;">Arsitek & Pengembang Platform</h3>
+          <p class="dev-desc">
+            Dirancang khusus untuk mendukung transformasi belajar digital siswa SMP Kelas 7 di seluruh Indonesia dengan sistem pembuatan soal otomatis yang presisi, ramah mata, dan siap digunakan kapan saja.
+          </p>
+          <div style="display:flex; justify-content:center; gap:8px; flex-wrap:wrap;">
+            <span class="tag-code">Versi 2.0 • Vercel Ready</span>
+            <span class="tag-code">Kurikulum Merdeka K7</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <strong>Nusantara Belajar — SMP Kelas 7</strong> • Platform Pembelajaran Digital Semester 1 & 2 • <strong>DEVELOPER IS AXEN</strong>
+  </footer>
+
+  <script>
+    // =========================================================================
+    // 1. CRYPTO-RANDOM & ANTI-DUPLICATE ENGINE
+    // =========================================================================
+    let sessionCounter = 1;
+    const globalSignatureSet = new Set();
+
+    function randInt(min, max) {
+      const range = max - min + 1;
+      if (window.crypto && window.crypto.getRandomValues) {
+        const arr = new Uint32Array(1);
+        window.crypto.getRandomValues(arr);
+        return min + (arr[0] % range);
+      }
+      return Math.floor(Math.random() * range) + min;
+    }
+
+    function randNonZero(min, max) {
+      let v = 0;
+      while (v === 0) v = randInt(min, max);
+      return v;
+    }
+
+    function pick(arr) {
+      return arr[randInt(0, arr.length - 1)];
+    }
+
+    function shuffle(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = randInt(0, i);
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function formatTerm(coeff, variable, isFirst = false) {
+      if (coeff === 0) return "";
+      const sign = coeff < 0 ? (isFirst ? "-" : " - ") : (isFirst ? "" : " + ");
+      const absC = Math.abs(coeff);
+      const coeffStr = (absC === 1 && variable !== "") ? "" : absC;
+      return `${sign}${coeffStr}${variable}`;
+    }
+
+    function buildUniqueOptions(correctStr, distractorList) {
+      const uniqueSet = new Set([String(correctStr)]);
+      for (const d of distractorList) {
+        const s = String(d);
+        if (s !== String(correctStr)) uniqueSet.add(s);
+        if (uniqueSet.size === 4) break;
+      }
+      let fallbackIdx = 1;
+      while (uniqueSet.size < 4) {
+        uniqueSet.add(`${correctStr} (opsi ${fallbackIdx++})`);
+      }
+      const options = shuffle(Array.from(uniqueSet));
+      return {
+        options,
+        answerIndex: options.indexOf(String(correctStr))
+      };
+    }
+
+    const NAMA_SISWA = ["Budi", "Siti", "Raka", "Ayu", "Dimas", "Nabila", "Fajar", "Tari", "Gilang", "Zahra", "Bagas", "Putri", "Rizky", "Intan"];
+    const BENDA_TOKO = ["buku tulis", "pensil warna", "kotak pensil", "penggaris", "penghapus", "spidol"];
+
+    // =========================================================================
+    // 2. CURRICULUM & PROCEDURAL QUESTION GENERATORS (SEMESTER 1 & 2)
+    // =========================================================================
+    const SUBJECTS = [
+      {
+        id: "mat_aljabar",
+        name: "Matematika — Aljabar Lengkap",
+        sem: "1",
+        badge: "8 Sub-Bab",
+        icon: "𝑥²",
+        color: "#1B6B3A",
+        bg: "#E6F4EC",
+        topics: [
+          { id: "alg_unsur", name: "1. Unsur Aljabar (Variabel, Koefisien, Konstanta, Suku)" },
+          { id: "alg_model", name: "2. Pemodelan Bentuk Aljabar dari Soal Cerita" },
+          { id: "alg_subst", name: "3. Substitusi & Nilai Bentuk Aljabar" },
+          { id: "alg_addsub", name: "4. Penjumlahan & Pengurangan ('dari' vs 'oleh')" },
+          { id: "alg_mult", name: "5. Perkalian Aljabar (Distributif, FOIL, Identitas)" },
+          { id: "alg_div", name: "6. Pembagian Bentuk Aljabar" },
+          { id: "alg_factor", name: "7. Pemfaktoran Aljabar (FPB, Kuadrat, Selisih Kuadrat)" },
+          { id: "alg_plsv", name: "8. Persamaan & Pertidaksamaan Linear Satu Variabel (PLSV/PtLSV)" }
+        ]
+      },
+      {
+        id: "mat_bil_geo",
+        name: "Matematika — Bilangan & Geometri",
+        sem: "all",
+        badge: "Sem 1 & 2",
+        icon: "∑",
+        color: "#1D5B9B",
+        bg: "#E8F2FC",
+        topics: [
+          { id: "mat_bulat", name: "Operasi Campuran Bilangan Bulat (Sem 1)" },
+          { id: "mat_pecahan", name: "Pecahan, Desimal & Persen (Sem 1)" },
+          { id: "mat_rasio", name: "Rasio, Perbandingan Senilai & Berbalik Nilai (Sem 2)" },
+          { id: "mat_sudut", name: "Garis dan Sudut: Berpenyiku & Berpelurus (Sem 2)" },
+          { id: "mat_bangun", name: "Keliling & Luas Segiempat / Segitiga (Sem 2)" }
+        ]
+      },
+      {
+        id: "ipa",
+        name: "IPA (Ilmu Pengetahuan Alam)",
+        sem: "all",
+        badge: "Sem 1 & 2",
+        icon: "🔬",
+        color: "#D96B27",
+        bg: "#FFF0E5",
+        topics: [
+          { id: "ipa_ukur", name: "Hakikat Sains, Besaran & Konversi Satuan (Sem 1)" },
+          { id: "ipa_suhu", name: "Suhu, Pemuaian & Kalor (Sem 1)" },
+          { id: "ipa_gerak", name: "Gerak Lurus & Gaya Newton (Sem 1)" },
+          { id: "ipa_ekologi", name: "Klasifikasi Makhluk Hidup & Ekologi (Sem 2)" },
+          { id: "ipa_tata", name: "Bumi dan Tata Surya (Sem 2)" }
+        ]
+      },
+      {
+        id: "bindo",
+        name: "Bahasa Indonesia",
+        sem: "all",
+        badge: "Sem 1 & 2",
+        icon: "📖",
+        color: "#8E3B46",
+        bg: "#FBECEF",
+        topics: [
+          { id: "bi_deskripsi", name: "Teks Deskripsi & Majas Personifikasi (Sem 1)" },
+          { id: "bi_fantasi", name: "Puisi Rakyat & Cerita Fantasi (Sem 1)" },
+          { id: "bi_prosedur", name: "Teks Prosedur & Kalimat Imperatif (Sem 1)" },
+          { id: "bi_berita", name: "Teks Berita & Unsur ADIKSIMBA (Sem 2)" },
+          { id: "bi_surat", name: "Surat Resmi, Surat Pribadi & Buku Fiksi (Sem 2)" }
+        ]
+      },
+      {
+        id: "bing",
+        name: "Bahasa Inggris",
+        sem: "all",
+        badge: "Sem 1 & 2",
+        icon: "🌐",
+        color: "#2B6CB0",
+        bg: "#EBF8FF",
+        topics: [
+          { id: "en_intro", name: "Greetings, Self-Introduction & Pronouns (Sem 1)" },
+          { id: "en_time", name: "Telling Time, Days & Culinary/Recipes (Sem 1)" },
+          { id: "en_present", name: "Simple Present Tense & Daily Routines (Sem 2)" },
+          { id: "en_school", name: "School Subjects, Prepositions & Descriptive (Sem 2)" }
+        ]
+      },
+      {
+        id: "ips",
+        name: "IPS (Ilmu Pengetahuan Sosial)",
+        sem: "all",
+        badge: "Sem 1 & 2",
+        icon: "🌏",
+        color: "#2F855A",
+        bg: "#E6FFFA",
+        topics: [
+          { id: "ips_lokasi", name: "Letak Geografis, Skala Peta & Kondisi Alam (Sem 1)" },
+          { id: "ips_sosial", name: "Interaksi Sosial & Lembaga Sosial (Sem 1)" },
+          { id: "ips_ekonomi", name: "Kebutuhan Manusia, Kelangkaan & Permintaan (Sem 2)" },
+          { id: "ips_sejarah", name: "Keberagaman Budaya & Pemberdayaan Masyarakat (Sem 2)" }
+        ]
+      },
+      {
+        id: "ppkn",
+        name: "Pendidikan Pancasila",
+        sem: "all",
+        badge: "Sem 1 & 2",
+        icon: "🇮🇩",
+        color: "#C53030",
+        bg: "#FFF5F5",
+        topics: [
+          { id: "pp_sejarah", name: "Sejarah Perumusan & Penetapan Pancasila (Sem 1)" },
+          { id: "pp_norma", name: "Norma dalam Masyarakat & UUD NRI 1945 (Sem 1)" },
+          { id: "pp_bhinneka", name: "Keberagaman Suku, Agama, Ras & Antargolongan (Sem 2)" },
+          { id: "pp_nkri", name: "Wilayah Negara Kesatuan Republik Indonesia (Sem 2)" }
+        ]
+      },
+      {
+        id: "inf",
+        name: "Informatika",
+        sem: "all",
+        badge: "Sem 1 & 2",
+        icon: "💻",
+        color: "#553C9A",
+        bg: "#FAF5FF",
+        topics: [
+          { id: "inf_bk", name: "Berpikir Komputasional & Konversi Biner (Sem 1)" },
+          { id: "inf_tik", name: "Sistem Komputer, Perangkat Keras & Lunak (Sem 1)" },
+          { id: "inf_jaringan", name: "Jaringan Komputer, Internet & Keamanan Data (Sem 2)" },
+          { id: "inf_algo", name: "Algoritma Pemrograman Visual & Dampak Sosial (Sem 2)" }
+        ]
+      }
+    ];
+
+    // Procedural Generator Switchboard
+    function generateOneQuestion(topicId) {
+      switch (topicId) {
+        // ==================== ALJABAR LENGKAP (8 SUB-BAB) ====================
+        case "alg_unsur": {
+          const mode = randInt(1, 3);
+          const a = randNonZero(-9, 9);
+          const b = randNonZero(-12, 12);
+          const c = randNonZero(-15, 15);
+          const expr = `${formatTerm(a, "x²", true)}${formatTerm(b, "x")}${formatTerm(c, "")}`;
+          if (mode === 1) {
+            const ans = `${b}`;
+            return {
+              sig: `alg_unsur_1_${a}_${b}_${c}`,
+              topicLabel: "Aljabar • Unsur & Koefisien",
+              question: `Diketahui bentuk aljabar <span class="math-expr">${expr}</span>. Koefisien dari variabel <strong>x</strong> adalah ....`,
+              ...buildUniqueOptions(ans, [`${a}`, `${c}`, `${Math.abs(b) === Math.abs(a) ? b + 2 : -b}`]),
+              explanation: `Pada bentuk ${expr}, suku yang memuat variabel x adalah ${b}x, sehingga koefisien dari x adalah <strong>${b}</strong> (sedangkan ${a} adalah koefisien x² dan ${c} adalah konstanta).`
+            };
+          } else if (mode === 2) {
+            const ans = `${c}`;
+            return {
+              sig: `alg_unsur_2_${a}_${b}_${c}`,
+              topicLabel: "Aljabar • Konstanta",
+              question: `Konstanta dari bentuk aljabar <span class="math-expr">${expr}</span> adalah ....`,
+              ...buildUniqueOptions(ans, [`${a}`, `${b}`, `${-c}`]),
+              explanation: `Konstanta adalah suku yang tidak memuat variabel sama sekali. Pada bentuk ${expr}, konstantanya adalah <strong>${c}</strong>.`
+            };
+          } else {
+            const k1 = randInt(2, 8), k2 = randInt(2, 8);
+            const ans = `${k1}x²y dan -${k2}x²y`;
+            return {
+              sig: `alg_unsur_3_${k1}_${k2}`,
+              topicLabel: "Aljabar • Suku Sejenis",
+              question: `Manakah pasangan suku berikut yang merupakan <strong>suku sejenis</strong>?`,
+              ...buildUniqueOptions(ans, [
+                `${k1}xy² dan ${k2}x²y`,
+                `${k1}x dan ${k2}y`,
+                `${k1}x² dan ${k2}x³`
+              ]),
+              explanation: `Suku sejenis harus memiliki variabel dan pangkat masing-masing variabel yang persis sama. ${k1}x²y dan -${k2}x²y sama-sama memiliki variabel x²y.`
+            };
+          }
+        }
+
+        case "alg_model": {
+          const nama = pick(NAMA_SISWA);
+          const benda = pick(BENDA_TOKO);
+          const kotak = randInt(3, 9);
+          const satuan = randInt(2, 11);
+          const diberikan = randInt(1, satuan - 1);
+          const sisa = satuan - diberikan;
+          const ans = `${kotak}x + ${sisa}`;
+          return {
+            sig: `alg_model_${nama}_${kotak}_${satuan}_${diberikan}`,
+            topicLabel: "Aljabar • Pemodelan Cerita",
+            question: `${nama} membeli ${kotak} kotak ${benda} dan ${satuan} buah ${benda} satuan. Kemudian ${diberikan} buah ${benda} diberikan kepada adiknya. Jika banyak ${benda} dalam 1 kotak dinyatakan dengan <strong>x</strong>, bentuk aljabar sisa ${benda} ${nama} adalah ....`,
+            ...buildUniqueOptions(ans, [
+              `${kotak}x + ${satuan + diberikan}`,
+              `${kotak + sisa}x`,
+              `${kotak - diberikan}x + ${satuan}`
+            ]),
+            explanation: `Awalnya ${nama} memiliki ${kotak}x + ${satuan}. Setelah diberikan ${diberikan} buah, sisanya menjadi ${kotak}x + (${satuan} - ${diberikan}) = <strong>${ans}</strong>.`
+          };
+        }
+
+        case "alg_subst": {
+          const a = randInt(2, 5);
+          const b = randNonZero(-6, 6);
+          const c = randNonZero(-9, 9);
+          const x = randNonZero(-4, 4);
+          const val = a * x * x + b * x + c;
+          const expr = `${formatTerm(a, "x²", true)}${formatTerm(b, "x")}${formatTerm(c, "")}`;
+          return {
+            sig: `alg_subst_${a}_${b}_${c}_${x}`,
+            topicLabel: "Aljabar • Substitusi Nilai",
+            question: `Jika nilai <strong>x = ${x}</strong>, maka nilai dari bentuk aljabar <span class="math-expr">${expr}</span> adalah ....`,
+            ...buildUniqueOptions(`${val}`, [
+              `${val + 4}`,
+              `${val - 6}`,
+              `${a * x + b * x + c}`
+            ]),
+            explanation: `Substitusikan x = ${x}: ${a}(${x})² + (${b})(${x}) + (${c}) = ${a}(${x * x}) + (${b * x}) + (${c}) = ${a * x * x} + (${b * x}) + (${c}) = <strong>${val}</strong>.`
+          };
+        }
+
+        case "alg_addsub": {
+          const a1 = randInt(4, 11), b1 = randNonZero(-8, 8);
+          const a2 = randInt(2, 9), b2 = randNonZero(-8, 8);
+          const isDari = randInt(0, 1) === 1;
+          const exprA = `${formatTerm(a1, "x", true)}${formatTerm(b1, "y")}`;
+          const exprB = `${formatTerm(a2, "x", true)}${formatTerm(b2, "y")}`;
+          if (isDari) {
+            // Kurangkan A dari B => B - A
+            const rx = a2 - a1, ry = b2 - b1;
+            const ans = `${formatTerm(rx, "x", true)}${formatTerm(ry, "y")}` || "0";
+            const wrongOrder = `${formatTerm(a1 - a2, "x", true)}${formatTerm(b1 - b2, "y")}`;
+            return {
+              sig: `alg_sub_dari_${a1}_${b1}_${a2}_${b2}`,
+              topicLabel: "Aljabar • Pengurangan ('dari')",
+              question: `Hasil pengurangan <span class="math-expr">${exprA}</span> <strong>dari</strong> <span class="math-expr">${exprB}</span> adalah ....`,
+              ...buildUniqueOptions(ans, [
+                wrongOrder,
+                `${formatTerm(a1 + a2, "x", true)}${formatTerm(b1 + b2, "y")}`,
+                `${formatTerm(rx, "x", true)}${formatTerm(b2 + b1, "y")}`
+              ]),
+              explanation: `Kata kunci "dari" berarti bentuk kedua dikurangi bentuk pertama: (${exprB}) - (${exprA}) = (${a2} - ${a1})x + (${b2} - (${b1}))y = <strong>${ans}</strong>.`
+            };
+          } else {
+            const rx = a1 + a2, ry = b1 + b2;
+            const ans = `${formatTerm(rx, "x", true)}${formatTerm(ry, "y")}` || "0";
+            return {
+              sig: `alg_add_${a1}_${b1}_${a2}_${b2}`,
+              topicLabel: "Aljabar • Penjumlahan Aljabar",
+              question: `Hasil penjumlahan dari <span class="math-expr">${exprA}</span> dan <span class="math-expr">${exprB}</span> adalah ....`,
+              ...buildUniqueOptions(ans, [
+                `${formatTerm(a1 - a2, "x", true)}${formatTerm(b1 - b2, "y")}`,
+                `${formatTerm(rx, "x", true)}${formatTerm(-ry, "y")}`,
+                `${rx + ry}xy`
+              ]),
+              explanation: `Kelompokkan suku sejenis: (${a1} + ${a2})x + (${b1} + (${b2}))y = <strong>${ans}</strong>.`
+            };
+          }
+        }
+
+        case "alg_mult": {
+          const type = randInt(1, 2);
+          if (type === 1) {
+            // FOIL: (x + p)(x + q)
+            const p = randNonZero(-7, 7);
+            let q = randNonZero(-7, 7);
+            if (p + q === 0) q += 1;
+            const mid = p + q;
+            const last = p * q;
+            const ans = `x²${formatTerm(mid, "x")}${formatTerm(last, "")}`;
+            const f1 = `(x${formatTerm(p, "")})`;
+            const f2 = `(x${formatTerm(q, "")})`;
+            return {
+              sig: `alg_mult_foil_${p}_${q}`,
+              topicLabel: "Aljabar • Perkalian Suku Dua",
+              question: `Hasil penjabaran dari <span class="math-expr">${f1}${f2}</span> adalah ....`,
+              ...buildUniqueOptions(ans, [
+                `x²${formatTerm(p * q, "x")}${formatTerm(mid, "")}`,
+                `x²${formatTerm(-mid, "x")}${formatTerm(last, "")}`,
+                `2x${formatTerm(mid + last, "")}`
+              ]),
+              explanation: `Gunakan sifat distributif: x² + (${p} + (${q}))x + (${p})(${q}) = <strong>${ans}</strong>.`
+            };
+          } else {
+            // Identitas Istimewa: (ax + b)^2
+            const a = randInt(2, 4);
+            const b = randNonZero(-5, 5);
+            const c2 = a * a, c1 = 2 * a * b, c0 = b * b;
+            const ans = `${c2}x²${formatTerm(c1, "x")}+ ${c0}`;
+            const base = `(${a}x${formatTerm(b, "")})²`;
+            return {
+              sig: `alg_mult_sq_${a}_${b}`,
+              topicLabel: "Aljabar • Kuadrat Suku Dua",
+              question: `Hasil dari <span class="math-expr">${base}</span> adalah ....`,
+              ...buildUniqueOptions(ans, [
+                `${c2}x² + ${c0}`,
+                `${a}x²${formatTerm(c1, "x")}+ ${c0}`,
+                `${c2}x²${formatTerm(a * b, "x")}+ ${c0}`
+              ]),
+              explanation: `Ingat identitas (p + q)² = p² + 2pq + q². Maka (${a}x)² + 2(${a}x)(${b}) + (${b})² = <strong>${ans}</strong>.`
+            };
+          }
+        }
+
+        case "alg_div": {
+          const d = randInt(2, 6);
+          const q1 = randInt(2, 7), q2 = randNonZero(-6, 6);
+          const c1 = d * q1, c2 = d * q2;
+          const num = `${c1}x³y²${formatTerm(c2, "x²y")}`;
+          const den = `${d}xy`;
+          const ans = `${q1}x²y${formatTerm(q2, "x")}`;
+          return {
+            sig: `alg_div_${d}_${q1}_${q2}`,
+            topicLabel: "Aljabar • Pembagian Aljabar",
+            question: `Hasil pembagian <span class="math-expr">(${num}) : (${den})</span> adalah ....`,
+            ...buildUniqueOptions(ans, [
+              `${q1}x³y²${formatTerm(q2, "x²y")}`,
+              `${q1}xy${formatTerm(q2, "")}`,
+              `${c1 - d}x²y${formatTerm(c2 - d, "x")}`
+            ]),
+            explanation: `Bagi setiap suku dengan ${den}: (${c1}x³y² : ${d}xy) + (${c2}x²y : ${d}xy) = <strong>${ans}</strong>.`
+          };
+        }
+
+        case "alg_factor": {
+          const mode = randInt(1, 2);
+          if (mode === 1) {
+            // Pemfaktoran kuadrat x^2 + bx + c = (x + p)(x + q)
+            const p = randInt(1, 7);
+            const q = randInt(2, 8);
+            const b = p + q, c = p * q;
+            const ans = `(x + ${p})(x + ${q})`;
+            return {
+              sig: `alg_fac_quad_${p}_${q}`,
+              topicLabel: "Aljabar • Pemfaktoran Kuadrat",
+              question: `Bentuk pemfaktoran dari <span class="math-expr">x² + ${b}x + ${c}</span> adalah ....`,
+              ...buildUniqueOptions(ans, [
+                `(x - ${p})(x - ${q})`,
+                `(x + ${c})(x + 1)`,
+                `(x + ${p + 1})(x + ${q - 1})`
+              ]),
+              explanation: `Cari dua bilangan yang hasil kalinya ${c} dan jumlahnya ${b}, yaitu ${p} dan ${q}. Jadi faktornya adalah <strong>${ans}</strong>.`
+            };
+          } else {
+            // Selisih kuadrat a^2 x^2 - b^2
+            const a = randInt(2, 5);
+            const b = randInt(3, 9);
+            const ans = `(${a}x + ${b})(${a}x - ${b})`;
+            return {
+              sig: `alg_fac_diff_${a}_${b}`,
+              topicLabel: "Aljabar • Selisih Dua Kuadrat",
+              question: `Pemfaktoran dari <span class="math-expr">${a * a}x² - ${b * b}</span> adalah ....`,
+              ...buildUniqueOptions(ans, [
+                `(${a}x - ${b})²`,
+                `(${a * a}x + ${b})(x - ${b})`,
+                `(${a}x + ${b * b})(${a}x - 1)`
+              ]),
+              explanation: `Gunakan aturan p² - q² = (p + q)(p - q). Karena ${a * a}x² = (${a}x)² dan ${b * b} = ${b}², hasilnya adalah <strong>${ans}</strong>.`
+            };
+          }
+        }
+
+        case "alg_plsv": {
+          const isIneq = randInt(0, 1) === 1;
+          if (!isIneq) {
+            const x = randInt(2, 12);
+            const a = randInt(2, 6);
+            const b = randNonZero(-9, 9);
+            const rhs = a * x + b;
+            const eq = `${a}x${formatTerm(b, "")} = ${rhs}`;
+            return {
+              sig: `alg_plsv_${a}_${b}_${x}`,
+              topicLabel: "Aljabar • PLSV",
+              question: `Nilai <strong>x</strong> yang memenuhi persamaan <span class="math-expr">${eq}</span> adalah ....`,
+              ...buildUniqueOptions(`x = ${x}`, [
+                `x = ${x + 2}`,
+                `x = ${Math.max(1, x - 3)}`,
+                `x = ${rhs - b}`
+              ]),
+              explanation: `${a}x = ${rhs} - (${b}) → ${a}x = ${rhs - b} → x = ${rhs - b} / ${a} = <strong>${x}</strong>.`
+            };
+          } else {
+            // PtLSV dengan pembagi negatif agar siswa teliti membalik tanda
+            const k = randInt(2, 5);
+            const sol = randInt(2, 8);
+            const c = randInt(3, 12);
+            const rhs = c - k * sol; // c - kx < rhs => -kx < -k*sol => x > sol
+            return {
+              sig: `alg_ptlsv_${k}_${sol}_${c}`,
+              topicLabel: "Aljabar • PtLSV (Tanda Pertidaksamaan)",
+              question: `Himpunan penyelesaian dari pertidaksamaan <span class="math-expr">${c} - ${k}x &lt; ${rhs}</span> untuk x bilangan bulat adalah ....`,
+              ...buildUniqueOptions(`x > ${sol}`, [
+                `x < ${sol}`,
+                `x > ${-sol}`,
+                `x ≤ ${sol}`
+              ]),
+              explanation: `-${k}x < ${rhs} - ${c} → -${k}x < -${k * sol}. Karena dibagi bilangan negatif (-${k}), tanda < dibalik menjadi >, sehingga <strong>x > ${sol}</strong>.`
+            };
+          }
+        }
+
+        // ==================== MATEMATIKA BILANGAN & GEOMETRI ====================
+        case "mat_bulat": {
+          const a = randInt(-18, -4);
+          const b = randInt(3, 8);
+          const c = randInt(-15, -3);
+          const d = randInt(2, 5);
+          const ans = a * b - c * d;
+          return {
+            sig: `mat_bulat_${a}_${b}_${c}_${d}`,
+            topicLabel: "Matematika • Bilangan Bulat",
+            question: `Hasil dari <span class="math-expr">(${a}) × ${b} - (${c}) × ${d}</span> adalah ....`,
+            ...buildUniqueOptions(`${ans}`, [
+              `${a * b + c * d}`,
+              `${-ans}`,
+              `${ans + 12}`
+            ]),
+            explanation: `Dahulukan perkalian: (${a} × ${b}) - (${c} × ${d}) = ${a * b} - (${c * d}) = ${a * b} + ${Math.abs(c * d)} = <strong>${ans}</strong>.`
+          };
+        }
+
+        case "mat_pecahan": {
+          const diskon = pick([15, 20, 25, 30, 40]);
+          const hargaRibu = randInt(6, 20) * 10; // 60rb - 200rb
+          const bayar = hargaRibu * (100 - diskon) / 100;
+          return {
+            sig: `mat_pecahan_${diskon}_${hargaRibu}`,
+            topicLabel: "Matematika • Aritmetika & Persen",
+            question: `Sebuah tas sekolah seharga <strong>Rp${hargaRibu}.000,00</strong> mendapat diskon sebesar <strong>${diskon}%</strong>. Harga tas yang harus dibayar setelah diskon adalah ....`,
+            ...buildUniqueOptions(`Rp${bayar}.000,00`, [
+              `Rp${hargaRibu - diskon}.000,00`,
+              `Rp${hargaRibu * diskon / 100}.000,00`,
+              `Rp${bayar + 15}.000,00`
+            ]),
+            explanation: `Potongan diskon = ${diskon}% × Rp${hargaRibu}.000 = Rp${hargaRibu * diskon / 100}.000. Harga bayar = Rp${hargaRibu}.000 - Rp${hargaRibu * diskon / 100}.000 = <strong>Rp${bayar}.000,00</strong>.`
+          };
+        }
+
+        case "mat_rasio": {
+          const pekerja1 = randInt(4, 10);
+          const hari1 = randInt(6, 15);
+          const totalKerja = pekerja1 * hari1;
+          // Cari faktor lain untuk pekerja2
+          const pekerja2 = pekerja1 * 2;
+          const hari2 = totalKerja / pekerja2;
+          return {
+            sig: `mat_rasio_${pekerja1}_${hari1}`,
+            topicLabel: "Matematika • Perbandingan Berbalik Nilai",
+            question: `Pembangunan taman sekolah dapat diselesaikan oleh <strong>${pekerja1} pekerja</strong> dalam waktu <strong>${hari1} hari</strong>. Jika pekerja ditambah menjadi <strong>${pekerja2} orang</strong>, pekerjaan tersebut akan selesai dalam ....`,
+            ...buildUniqueOptions(`${hari2} hari`, [
+              `${hari1 * 2} hari`,
+              `${hari2 + 3} hari`,
+              `${pekerja1 + hari1} hari`
+            ]),
+            explanation: `Perbandingan berbalik nilai: ${pekerja1} × ${hari1} = ${pekerja2} × t → t = ${totalKerja} / ${pekerja2} = <strong>${hari2} hari</strong>.`
+          };
+        }
+
+        case "mat_sudut": {
+          const x = randInt(12, 28);
+          const a = randInt(2, 4);
+          const sisa = 180 - a * x;
+          return {
+            sig: `mat_sudut_${a}_${x}`,
+            topicLabel: "Matematika • Garis & Sudut",
+            question: `Dua buah sudut saling berpelurus dengan besar masing-masing <span class="math-expr">${a}x°</span> dan <span class="math-expr">${sisa}°</span>. Nilai <strong>x</strong> adalah ....`,
+            ...buildUniqueOptions(`${x}`, [
+              `${Math.round((90 - sisa) / a) + 15}`,
+              `${x + 10}`,
+              `${180 - sisa}`
+            ]),
+            explanation: `Jumlah sudut saling berpelurus adalah 180°. Maka ${a}x + ${sisa} = 180 → ${a}x = ${180 - sisa} → x = <strong>${x}</strong>.`
+          };
+        }
+
+        case "mat_bangun": {
+          const d1 = randInt(4, 10) * 2;
+          const d2 = randInt(5, 12) * 2;
+          const luas = (d1 * d2) / 2;
+          return {
+            sig: `mat_bangun_${d1}_${d2}`,
+            topicLabel: "Matematika • Luas Segiempat",
+            question: `Sebuah belah ketupat memiliki panjang diagonal masing-masing <strong>${d1} cm</strong> dan <strong>${d2} cm</strong>. Luas belah ketupat tersebut adalah ....`,
+            ...buildUniqueOptions(`${luas} cm²`, [
+              `${d1 * d2} cm²`,
+              `${d1 + d2} cm²`,
+              `${luas + 16} cm²`
+            ]),
+            explanation: `Luas belah ketupat = ½ × d₁ × d₂ = ½ × ${d1} × ${d2} = <strong>${luas} cm²</strong>.`
+          };
+        }
+
+        // ==================== IPA ====================
+        case "ipa_ukur": {
+          const km = randInt(2, 9);
+          const menit = pick([10, 15, 20, 30]);
+          const meter = km * 1000;
+          const detik = menit * 60;
+          const v = (meter / detik).toFixed(1);
+          return {
+            sig: `ipa_ukur_${km}_${menit}`,
+            topicLabel: "IPA • Besaran & Konversi SI",
+            question: `Seorang siswa bersepeda sejauh <strong>${km} km</strong> dalam waktu <strong>${menit} menit</strong>. Kelajuan rata-rata siswa dalam Satuan Internasional (m/s) adalah ....`,
+            ...buildUniqueOptions(`${v} m/s`, [
+              `${(km / menit).toFixed(1)} m/s`,
+              `${(meter / menit).toFixed(1)} m/s`,
+              `${(Number(v) * 2).toFixed(1)} m/s`
+            ]),
+            explanation: `Konversi ke SI: jarak = ${km} km = ${meter} m, waktu = ${menit} menit = ${detik} s. Kelajuan v = ${meter} / ${detik} = <strong>${v} m/s</strong>.`
+          };
+        }
+
+        case "ipa_suhu": {
+          const c = pick([25, 30, 35, 40, 45, 50, 60, 75, 80]);
+          const r = (4 * c) / 5;
+          const f = (9 * c) / 5 + 32;
+          return {
+            sig: `ipa_suhu_${c}`,
+            topicLabel: "IPA • Termometer & Skala Suhu",
+            question: `Suhu air dalam gelas kimia terukur <strong>${c}°C</strong>. Jika diukur menggunakan termometer skala Fahrenheit, suhunya adalah ....`,
+            ...buildUniqueOptions(`${f}°F`, [
+              `${r}°F`,
+              `${c + 32}°F`,
+              `${f + 18}°F`
+            ]),
+            explanation: `Konversi Celcius ke Fahrenheit: T(°F) = (9/5 × ${c}) + 32 = ${(9 * c) / 5} + 32 = <strong>${f}°F</strong>.`
+          };
+        }
+
+        case "ipa_gerak": {
+          const m = randInt(3, 12);
+          const f1 = randInt(20, 50);
+          const f2 = randInt(5, 19);
+          const resF = f1 - f2;
+          const a = (resF / m).toFixed(2);
+          return {
+            sig: `ipa_gerak_${m}_${f1}_${f2}`,
+            topicLabel: "IPA • Hukum II Newton",
+            question: `Sebuah balok bermassa <strong>${m} kg</strong> ditarik ke kanan dengan gaya <strong>${f1} N</strong> dan ditarik ke kiri dengan gaya <strong>${f2} N</strong> di atas lantai licin. Percepatan gerak balok adalah ....`,
+            ...buildUniqueOptions(`${a} m/s²`, [
+              `${((f1 + f2) / m).toFixed(2)} m/s²`,
+              `${(resF * m).toFixed(2)} m/s²`,
+              `${(f1 / m).toFixed(2)} m/s²`
+            ]),
+            explanation: `Resultan gaya ΣF = ${f1} N - ${f2} N = ${resF} N. Berdasarkan Hukum II Newton, a = ΣF / m = ${resF} / ${m} = <strong>${a} m/s²</strong>.`
+          };
+        }
+
+        case "ipa_ekologi": {
+          const bank = [
+            {
+              q: "Dalam ekosistem sawah, ular memakan tikus dan elang memakan ular. Jika populasi ular menurun drastis akibat perburuan, dampak langsung yang terjadi adalah ....",
+              ans: "Populasi tikus meningkat pesat dan hasil panen padi menurun",
+              d: ["Populasi padi meningkat karena tidak ada ular", "Populasi elang meningkat drastis", "Populasi tikus ikut punah seketika"],
+              exp: "Ular adalah predator alami tikus. Jika ular berkurang, populasi tikus meledak dan memakan tanaman padi."
+            },
+            {
+              q: "Penulisan nama ilmiah tanaman padi yang benar sesuai aturan Binomial Nomenklatur adalah ....",
+              ans: "Oryza sativa (dicetak miring)",
+              d: ["oryza Sativa (huruf tegak)", "ORYZA SATIVA (huruf kapital semua)", "Oryza Sativa (digarisbawahi menyatu)"],
+              exp: "Aturan Binomial Nomenklatur: kata pertama (genus) diawali huruf kapital, kata kedua (spesies) huruf kecil semua, dan dicetak miring atau digarisbawahi terpisah."
+            }
+          ];
+          const item = pick(bank);
+          return {
+            sig: `ipa_eko_${item.q.slice(0, 25)}_${randInt(1, 999)}`,
+            topicLabel: "IPA • Ekologi & Klasifikasi",
+            question: item.q,
+            ...buildUniqueOptions(item.ans, item.d),
+            explanation: item.exp
+          };
+        }
+
+        case "ipa_tata": {
+          const bank = [
+            {
+              q: "Peristiwa pergantian siang dan malam serta gerak semu harian matahari dari timur ke barat disebabkan oleh ....",
+              ans: "Rotasi Bumi pada porosnya dari barat ke timur",
+              d: ["Revolusi Bumi mengelilingi Matahari", "Revolusi Bulan mengelilingi Bumi", "Kemiringan sumbu Bumi sebesar 23,5°"],
+              exp: "Rotasi Bumi (perputaran Bumi pada porosnya selama ±24 jam) mengakibatkan pergantian siang-malam dan gerak semu harian benda langit."
+            },
+            {
+              q: "Planet terbesar dalam Tata Surya yang memiliki cincin tipis dan satelit terbanyak di kelompok planet luar (Jovian) adalah ....",
+              ans: "Jupiter",
+              d: ["Saturnus", "Uranus", "Neptunus"],
+              exp: "Jupiter merupakan planet terbesar di Tata Surya dan termasuk kelompok planet Jovian (raksasa gas)."
+            }
+          ];
+          const item = pick(bank);
+          return {
+            sig: `ipa_tata_${item.ans}_${randInt(1, 999)}`,
+            topicLabel: "IPA • Bumi & Tata Surya",
+            question: item.q,
+            ...buildUniqueOptions(item.ans, item.d),
+            explanation: item.exp
+          };
+        }
+
+        // ==================== BAHASA INDONESIA ====================
+        case "bi_deskripsi": {
+          const bank = [
+            {
+              q: "Perhatikan kutipan teks berikut: <em>'Angin pantai berbisik lembut membelai dedaunan kelapa di tepi Pantai Tanjung Tinggi.'</em> Majas yang digunakan dalam kalimat tersebut adalah ....",
+              ans: "Majas personifikasi",
+              d: ["Majas hiperbola", "Majas metafora", "Majas litotes"],
+              exp: "Majas personifikasi memberikan sifat atau perilaku manusia ('berbisik lembut membelai') kepada benda mati atau gejala alam ('angin pantai')."
+            },
+            {
+              q: "Tujuan utama penulisan teks deskripsi adalah ....",
+              ans: "Menggambarkan objek secara rinci sehingga pembaca seolah-olah melihat, mendengar, dan merasakannya langsung",
+              d: ["Menjelaskan langkah-langkah membuat sesuatu secara berurutan", "Meyakinkan pembaca agar menyetujui pendapat penulis", "Menceritakan kronologi peristiwa sejarah di masa lampau"],
+              exp: "Teks deskripsi melukiskan objek secara konkret melalui panca indra pembaca."
+            }
+          ];
+          const item = pick(bank);
+          return {
+            sig: `bi_desc_${item.ans}_${randInt(1, 999)}`,
+            topicLabel: "B. Indonesia • Teks Deskripsi",
+            question: item.q,
+            ...buildUniqueOptions(item.ans, item.d),
+            explanation: item.exp
+          };
+        }
+
+        case "bi_fantasi": {
+          const bank = [
+            {
+              q: "Ciri khas puisi rakyat jenis <strong>pantun</strong> yang membedakannya dengan gurindam adalah ....",
+              ans: "Terdiri atas 4 baris per bait, bersajak a-b-a-b, baris 1-2 sampiran dan baris 3-4 isi",
+              d: ["Terdiri atas 2 baris per bait dan bersajak a-a", "Semua baris merupakan isi tanpa sampiran", "Setiap baris terdiri atas 14 hingga 18 suku kata"],
+              exp: "Pantun memiliki 4 larik per bait, pola rima silang a-b-a-b, larik 1–2 sampiran, dan larik 3–4 isi."
+            },
+            {
+              q: "Unsur intrinsik cerita fantasi yang menggambarkan latar belakang munculnya tokoh memiliki kekuatan ajaib atau lintas dimensi termasuk ke dalam keajaiban ....",
+              ans: "Kemustahilan dan keajaiban tokoh/latar",
+              d: ["Fakta ilmiah jurnalistik", "Laporan pengamatan lapangan", "Biografi tokoh nyata"],
+              exp: "Cerita fantasi menonjolkan ide cerita terbuka dengan unsur keajaiban/kemustahilan yang tidak terjadi di dunia nyata."
+            }
+          ];
+          const item = pick(bank);
+          return {
+            sig: `bi_fan_${item.ans.slice(0, 20)}_${randInt(1, 999)}`,
+            topicLabel: "B. Indonesia • Puisi Rakyat & Fantasi",
+            question: item.q,
+            ...buildUniqueOptions(item.ans, item.d),
+            explanation: item.exp
+          };
+        }
+
+        case "bi_prosedur": {
+          return {
+            sig: `bi_pros_${randInt(1, 999)}`,
+            topicLabel: "B. Indonesia • Teks Prosedur",
+            question: "Kalimat berikut yang merupakan <strong>kalimat imperatif (perintah)</strong> dalam teks prosedur adalah ....",
+            ...buildUniqueOptions("Aduk adonan secara perlahan hingga tercampur rata!", [
+              "Adonan yang sudah kalis akan terasa lembut saat disentuh.",
+              "Mengapa adonan harus didiamkan selama tiga puluh menit?",
+              "Tepung terigu merupakan bahan utama pembuatan kue ini."
+            ]),
+            explanation: "Kalimat imperatif berfungsi memerintah atau meminta pembaca melakukan tindakan, ditandai kata kerja perintah ('Aduk...') dan diakhiri tanda seru (!)."
+          };
+        }
+
+        case "bi_berita": {
+          return {
+            sig: `bi_ber_${randInt(1, 999)}`,
+            topicLabel: "B. Indonesia • Teks Berita",
+            question: "Bagian awal paragraf dalam struktur teks berita yang memuat inti pokok peristiwa (unsur apa, siapa, kapan, di mana) disebut ....",
+            ...buildUniqueOptions("Teras berita (Lead)", [
+              "Tubuh berita (Body)",
+              "Ekor berita (Leg)",
+              "Orientasi dan koda"
+            ]),
+            explanation: "Dalam struktur piramida terbalik teks berita, teras berita (lead) berisi informasi paling penting dan ringkas di paragraf pertama."
+          };
+        }
+
+        case "bi_surat": {
+          return {
+            sig: `bi_sur_${randInt(1, 999)}`,
+            topicLabel: "B. Indonesia • Surat Resmi & Pribadi",
+            question: "Unsur kebahasaan dan struktur berikut yang <strong>hanya terdapat pada surat resmi</strong> dan tidak ada pada surat pribadi adalah ....",
+            ...buildUniqueOptions("Kepala surat (kop surat), nomor surat, dan lampiran", [
+              "Tanggal penulisan surat dan salam pembuka",
+              "Isi surat dan paragraf penutup",
+              "Nama pengirim dan tanda tangan"
+            ]),
+            explanation: "Surat resmi dikeluarkan oleh instansi/lembaga sehingga wajib mencantumkan kop surat, nomor surat, hal, dan lampiran."
+          };
+        }
+
+        // ==================== BAHASA INGGRIS ====================
+        case "en_intro": {
+          const nama = pick(["Rina", "Kevin", "Dina", "Arman"]);
+          return {
+            sig: `en_intro_${nama}_${randInt(1, 999)}`,
+            topicLabel: "English • Pronouns & Introduction",
+            question: `Complete the sentence: <em>"${nama} is a new student in Class 7B. _____ hobby is reading science books, and everybody likes _____."</em>`,
+            ...buildUniqueOptions("Her / her", [
+              "She / hers",
+              "His / he",
+              "Hers / she"
+            ]),
+            explanation: "Possessive adjective sebelum kata benda 'hobby' adalah 'Her', sedangkan object pronoun setelah kata kerja 'likes' adalah 'her'."
+          };
+        }
+
+        case "en_time": {
+          const hour = randInt(1, 11);
+          const nextHour = hour === 12 ? 1 : hour + 1;
+          return {
+            sig: `en_time_${hour}`,
+            topicLabel: "English • Telling Time",
+            question: `The clock shows <strong>${String(hour).padStart(2, "0")}:45</strong>. How do we say this time correctly in English?`,
+            ...buildUniqueOptions(`It is a quarter to ${nextHour}`, [
+              `It is a quarter past ${hour}`,
+              `It is half past ${hour}`,
+              `It is forty-five to ${nextHour}`
+            ]),
+            explanation: `Pukul ${String(hour).padStart(2, "0")}:45 berarti kurang 15 menit (a quarter) menuju pukul ${nextHour} -> 'It is a quarter to ${nextHour}'.`
+          };
+        }
+
+        case "en_present": {
+          const subj = pick(["My father", "The librarian", "Rani", "Our teacher"]);
+          const verb = pick([
+            { base: "go", s: "goes", obj: "to the library every morning" },
+            { base: "study", s: "studies", obj: "mathematics diligently" },
+            { base: "teach", s: "teaches", obj: "English at SMP Nusantara" }
+          ]);
+          return {
+            sig: `en_pres_${subj}_${verb.s}_${randInt(1, 999)}`,
+            topicLabel: "English • Simple Present Tense",
+            question: `Choose the correct verb: <em>"${subj} _____ ${verb.obj}."</em>`,
+            ...buildUniqueOptions(verb.s, [
+              verb.base,
+              `${verb.base}ing`,
+              `are ${verb.base}ing`
+            ]),
+            explanation: `Subjek '${subj}' adalah orang ketiga tunggal (he/she) dalam Simple Present Tense, sehingga kata kerja mendapat akhiran -s/-es (${verb.s}).`
+          };
+        }
+
+        case "en_school": {
+          return {
+            sig: `en_sch_${randInt(1, 999)}`,
+            topicLabel: "English • Prepositions of Place",
+            question: `Look at the classroom: <em>"The whiteboard is hanging _____ the wall, right _____ front of the students."</em>`,
+            ...buildUniqueOptions("on / in", [
+              "in / on",
+              "at / under",
+              "between / behind"
+            ]),
+            explanation: "Menempel di permukaan dinding menggunakan 'on the wall', dan ungkapan 'di depan' adalah 'in front of'."
+          };
+        }
+
+        // ==================== IPS ====================
+        case "ips_lokasi": {
+          const skala = pick([200000, 500000, 1000000]);
+          const jarakPeta = randInt(3, 9);
+          const jarakKm = (skala * jarakPeta) / 100000;
+          return {
+            sig: `ips_lok_${skala}_${jarakPeta}`,
+            topicLabel: "IPS • Skala Peta & Lokasi",
+            question: `Jarak antara Kota A dan Kota B pada sebuah peta berskala <strong>1 : ${skala.toLocaleString("id-ID")}</strong> adalah <strong>${jarakPeta} cm</strong>. Jarak sebenarnya kedua kota tersebut adalah ....`,
+            ...buildUniqueOptions(`${jarakKm} km`, [
+              `${jarakKm * 10} km`,
+              `${jarakKm / 10} km`,
+              `${jarakPeta * 2} km`
+            ]),
+            explanation: `Jarak sebenarnya = Jarak peta × Skala = ${jarakPeta} × ${skala.toLocaleString("id-ID")} cm = ${(skala * jarakPeta).toLocaleString("id-ID")} cm = <strong>${jarakKm} km</strong>.`
+          };
+        }
+
+        case "ips_sosial": {
+          return {
+            sig: `ips_sos_${randInt(1, 999)}`,
+            topicLabel: "IPS • Interaksi & Lembaga Sosial",
+            question: "Lembaga sosial terkecil dalam masyarakat yang berfungsi utama menanamkan nilai moral, kasih sayang, dan sosialisasi primer pertama kali bagi anak adalah ....",
+            ...buildUniqueOptions("Lembaga keluarga", [
+              "Lembaga ekonomi",
+              "Lembaga politik",
+              "Lembaga hukum"
+            ]),
+            explanation: "Keluarga adalah agen sosialisasi primer yang pertama kali membentuk kepribadian dan nilai dasar seorang anak."
+          };
+        }
+
+        case "ips_ekonomi": {
+          return {
+            sig: `ips_eko_${randInt(1, 999)}`,
+            topicLabel: "IPS • Kelangkaan & Permintaan",
+            question: "Menurut hukum permintaan, apabila harga suatu barang mengalami kenaikan (dengan asumsi faktor lain tetap / ceteris paribus), maka jumlah barang yang diminta konsumen akan ....",
+            ...buildUniqueOptions("Menurun", [
+              "Meningkat tajam",
+              "Tetap tidak berubah",
+              "Menjadi tidak terbatas"
+            ]),
+            explanation: "Hukum permintaan menyatakan hubungan berbanding terbalik antara harga dan jumlah barang yang diminta: jika harga naik, permintaan turun."
+          };
+        }
+
+        case "ips_sejarah": {
+          return {
+            sig: `ips_sej_${randInt(1, 999)}`,
+            topicLabel: "IPS • Pemberdayaan & Budaya",
+            question: "Kemampuan seseorang dalam mengelola uang saku secara bijak dengan membedakan kebutuhan prioritas dan keinginan, serta menyisihkan tabungan disebut ....",
+            ...buildUniqueOptions("Literasi finansial (keuangan)", [
+              "Konsumsi berlebihan",
+              "Inflasi moneter",
+              "Distribusi langsung"
+            ]),
+            explanation: "Literasi finansial membantu pelajar merencanakan keuangan, menabung, dan menghindari perilaku konsumtif."
+          };
+        }
+
+        // ==================== PENDIDIKAN PANCASILA ====================
+        case "pp_sejarah": {
+          return {
+            sig: `pp_sej_${randInt(1, 999)}`,
+            topicLabel: "Pancasila • Sejarah Kelahiran",
+            question: "Panitia Sembilan berhasil merumuskan rancangan mukadimah hukum dasar yang dikenal dengan nama <strong>Piagam Jakarta (Jakarta Charter)</strong> pada tanggal ....",
+            ...buildUniqueOptions("22 Juni 1945", [
+              "1 Juni 1945",
+              "17 Agustus 1945",
+              "18 Agustus 1945"
+            ]),
+            explanation: "Piagam Jakarta ditandatangani oleh Panitia Sembilan pada tanggal 22 Juni 1945 sebelum disahkan dengan penyempurnaan sila pertama pada 18 Agustus 1945."
+          };
+        }
+
+        case "pp_norma": {
+          return {
+            sig: `pp_nor_${randInt(1, 999)}`,
+            topicLabel: "Pancasila • Norma Masyarakat",
+            question: "Norma yang bersumber dari peraturan perundang-undangan negara, bersifat memaksa, dan memiliki sanksi tegas berupa denda atau penjara adalah ....",
+            ...buildUniqueOptions("Norma hukum", [
+              "Norma kesopanan",
+              "Norma kesusilaan",
+              "Norma adat istiadat"
+            ]),
+            explanation: "Norma hukum dibuat oleh lembaga berwenang negara dan memiliki sanksi nyata yang dapat dipaksakan oleh aparat penegak hukum."
+          };
+        }
+
+        case "pp_bhinneka": {
+          return {
+            sig: `pp_bhi_${randInt(1, 999)}`,
+            topicLabel: "Pancasila • Bhinneka Tunggal Ika",
+            question: "Sikap menghargai perbedaan suku, agama, ras, dan budaya antarteman di sekolah tanpa membeda-bedakan merupakan perwujudan nilai ....",
+            ...buildUniqueOptions("Toleransi dan persatuan dalam kebinekaan", [
+              "Etnosentrisme daerah",
+              "Primordialisme sempit",
+              "Individualisme kompetitif"
+            ]),
+            explanation: "Toleransi adalah sikap saling menghormati dan menerima perbedaan demi menjaga persatuan bangsa Indonesia."
+          };
+        }
+
+        case "pp_nkri": {
+          return {
+            sig: `pp_nkri_${randInt(1, 999)}`,
+            topicLabel: "Pancasila • Karakteristik Wilayah NKRI",
+            question: "Konsep wawasan nusantara yang memandang bahwa laut di antara pulau-pulau Indonesia bukan sebagai pemisah, melainkan sebagai pemersatu wilayah bangsa ditegaskan melalui ....",
+            ...buildUniqueOptions("Deklarasi Djuanda 13 Desember 1957", [
+              "Sumpah Pemuda 28 Oktober 1928",
+              "Supersemar 11 Maret 1966",
+              "Perjanjian Linggarjati 1946"
+            ]),
+            explanation: "Deklarasi Djuanda (13 Desember 1957) menyatakan bahwa seluruh perairan di sekitar dan di antara pulau-pulau Indonesia adalah bagian sah wilayah NKRI."
+          };
+        }
+
+        // ==================== INFORMATIKA ====================
+        case "inf_bk": {
+          const dec = randInt(11, 63);
+          const bin = dec.toString(2);
+          return {
+            sig: `inf_bk_${dec}`,
+            topicLabel: "Informatika • Sistem Bilangan Biner",
+            question: `Dalam sistem komputer, bilangan desimal <strong>${dec}₁₀</strong> jika dikonversi ke dalam bilangan biner (basis 2) adalah ....`,
+            ...buildUniqueOptions(`${bin}₂`, [
+              `${(dec + 1).toString(2)}₂`,
+              `${(dec - 2).toString(2)}₂`,
+              `${bin.split("").reverse().join("")}₂`
+            ]),
+            explanation: `Bagi ${dec} secara berulang dengan 2 dan catat sisa baginya dari bawah ke atas, sehingga diperoleh <strong>${bin}₂</strong>.`
+          };
+        }
+
+        case "inf_tik": {
+          return {
+            sig: `inf_tik_${randInt(1, 999)}`,
+            topicLabel: "Informatika • Sistem Komputer",
+            question: "Komponen perangkat keras (hardware) yang bertugas sebagai otak komputer untuk mengeksekusi instruksi dan melakukan perhitungan aritmetika serta logika adalah ....",
+            ...buildUniqueOptions("CPU (Central Processing Unit)", [
+              "RAM (Random Access Memory)",
+              "SSD (Solid State Drive)",
+              "Monitor & Printer"
+            ]),
+            explanation: "CPU (Processor) adalah unit pemroses utama yang berisi ALU (Arithmetic Logic Unit) dan Control Unit untuk mengolah seluruh instruksi."
+          };
+        }
+
+        case "inf_jaringan": {
+          return {
+            sig: `inf_jar_${randInt(1, 999)}`,
+            topicLabel: "Informatika • Keamanan Digital",
+            question: "Upaya penipuan digital dengan cara menyamar sebagai pihak resmi melalui tautan palsu untuk mencuri kata sandi (password) atau kode OTP disebut ....",
+            ...buildUniqueOptions("Phishing", [
+              "Enkripsi",
+              "Defragmentasi",
+              "Kompresi data"
+            ]),
+            explanation: "Phishing adalah teknik rekayasa sosial untuk memancing korban memberikan data rahasia pada situs atau pesan palsu."
+          };
+        }
+
+        case "inf_algo":
+        default: {
+          const n = randInt(4, 9);
+          let sum = 0;
+          for (let i = 1; i <= n; i++) sum += i;
+          return {
+            sig: `inf_algo_${n}`,
+            topicLabel: "Informatika • Algoritma & Perulangan",
+            question: `Perhatikan algoritma berikut:<br>1. Atur <code>jumlah = 0</code><br>2. Ulangi <code>i</code> dari <code>1</code> sampai <code>${n}</code>: tambahkan <code>i</code> ke <code>jumlah</code><br>3. Tampilkan <code>jumlah</code>.<br>Nilai akhir yang ditampilkan adalah ....`,
+            ...buildUniqueOptions(`${sum}`, [
+              `${sum - n}`,
+              `${sum + n}`,
+              `${n * n}`
+            ]),
+            explanation: `Perulangan menjumlahkan 1 + 2 + ... + ${n} = <strong>${sum}</strong>.`
+          };
+        }
+      }
+    }
+
+    // =========================================================================
+    // 3. STATE MANAGEMENT & UI RENDERING
+    // =========================================================================
+    let currentSemFilter = "all";
+    let activeSubjectId = "mat_aljabar";
+    let selectedTopics = new Set();
+    let currentQuestions = [];
+    let userAnswers = {};
+    let examSubmitted = false;
+
+    let stats = JSON.parse(localStorage.getItem("k7_axen_stats") || '{"solved":0,"correct":0}');
+
+    function updateStatsUI() {
+      document.getElementById("stat-total-solved").textContent = stats.solved;
+      const acc = stats.solved > 0 ? Math.round((stats.correct / stats.solved) * 100) : 0;
+      document.getElementById("stat-accuracy").textContent = `${acc}%`;
+    }
+
+    function saveStats() {
+      localStorage.setItem("k7_axen_stats", JSON.stringify(stats));
+      updateStatsUI();
+    }
+
+    function switchTab(tab) {
+      document.querySelectorAll(".nav-pill").forEach(b => b.classList.remove("active"));
+      document.getElementById(`nav-${tab}`).classList.add("active");
+
+      document.getElementById("view-latihan").style.display = tab === "latihan" ? "grid" : "none";
+      document.getElementById("view-aljabar").style.display = tab === "aljabar" ? "block" : "none";
+      const setView = document.getElementById("view-pengaturan");
+      if (tab === "pengaturan") {
+        setView.classList.add("active");
+      } else {
+        setView.classList.remove("active");
+      }
+    }
+
+    function filterSemester(sem, btn) {
+      currentSemFilter = sem;
+      document.querySelectorAll(".sem-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderSubjects();
+    }
+
+    function renderSubjects() {
+      const listEl = document.getElementById("subject-list");
+      listEl.innerHTML = "";
+
+      const filtered = SUBJECTS.filter(s => currentSemFilter === "all" || s.sem === "all" || s.sem === currentSemFilter);
+      if (!filtered.some(s => s.id === activeSubjectId) && filtered.length > 0) {
+        activeSubjectId = filtered[0].id;
+      }
+
+      filtered.forEach(subj => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `subject-item ${subj.id === activeSubjectId ? "active" : ""}`;
+        btn.onclick = () => selectSubject(subj.id);
+        btn.innerHTML = `
+          <div class="subj-left">
+            <div class="subj-icon" style="background:${subj.bg}; color:${subj.color};">${subj.icon}</div>
+            <div style="min-width:0;">
+              <div class="subj-title">${subj.name}</div>
+              <div class="subj-sub">${subj.topics.length} Sub-Kompetensi</div>
+            </div>
+          </div>
+          <span class="badge-pill">${subj.badge}</span>
+        `;
+        listEl.appendChild(btn);
+      });
+
+      renderTopics();
+    }
+
+    function selectSubject(subjId) {
+      activeSubjectId = subjId;
+      renderSubjects();
+      generateNewQuiz();
+    }
+
+    function renderTopics() {
+      const subj = SUBJECTS.find(s => s.id === activeSubjectId);
+      if (!subj) return;
+
+      document.getElementById("active-subject-title").textContent = subj.name;
+      const topicListEl = document.getElementById("topic-list");
+      topicListEl.innerHTML = "";
+
+      selectedTopics = new Set(subj.topics.map(t => t.id));
+
+      subj.topics.forEach(t => {
+        const label = document.createElement("label");
+        label.className = "topic-label";
+        label.innerHTML = `
+          <input type="checkbox" value="${t.id}" checked onchange="toggleTopic('${t.id}', this.checked)">
+          <span>${t.name}</span>
+        `;
+        topicListEl.appendChild(label);
+      });
+    }
+
+    function toggleTopic(topicId, checked) {
+      if (checked) selectedTopics.add(topicId);
+      else selectedTopics.delete(topicId);
+    }
+
+    function toggleAllTopics() {
+      const subj = SUBJECTS.find(s => s.id === activeSubjectId);
+      const boxes = document.querySelectorAll("#topic-list input[type='checkbox']");
+      const allChecked = selectedTopics.size === subj.topics.length;
+      boxes.forEach(cb => {
+        cb.checked = !allChecked;
+        if (!allChecked) selectedTopics.add(cb.value);
+        else selectedTopics.delete(cb.value);
+      });
+    }
+
+    function generateNewQuiz() {
+      const subj = SUBJECTS.find(s => s.id === activeSubjectId);
+      let pool = Array.from(selectedTopics);
+      if (pool.length === 0) {
+        pool = subj.topics.map(t => t.id);
+        document.querySelectorAll("#topic-list input[type='checkbox']").forEach(cb => cb.checked = true);
+        selectedTopics = new Set(pool);
+      }
+
+      const count = parseInt(document.getElementById("q-count").value, 10);
+      const generated = [];
+      const rotatedPool = shuffle(pool);
+
+      for (let i = 0; i < count; i++) {
+        const topicId = rotatedPool[i % rotatedPool.length];
+        let qObj = null;
+        for (let attempt = 0; attempt < 15; attempt++) {
+          const candidate = generateOneQuestion(topicId);
+          if (!globalSignatureSet.has(candidate.sig)) {
+            globalSignatureSet.add(candidate.sig);
+            qObj = candidate;
+            break;
+          }
+          qObj = candidate;
+        }
+        generated.push(qObj);
+      }
+
+      currentQuestions = generated;
+      userAnswers = {};
+      examSubmitted = false;
+
+      const pktCode = `#K7-${String(sessionCounter++).padStart(4, "0")}`;
+      const seedCode = `#SEED-${randInt(100000, 999999)}`;
+      document.getElementById("packet-code").textContent = `PAKET ${pktCode}`;
+      document.getElementById("seed-code").textContent = seedCode;
+
+      renderQuestions();
+    }
+
+    function renderQuestions() {
+      const listEl = document.getElementById("question-list");
+      const mode = document.getElementById("quiz-mode").value;
+      const examFooter = document.getElementById("exam-footer");
+      examFooter.style.display = mode === "exam" ? "flex" : "none";
+      document.getElementById("exam-status-text").textContent = "Pilih semua jawaban lalu tekan tombol periksa nilai.";
+
+      listEl.innerHTML = "";
+      const letters = ["A", "B", "C", "D"];
+
+      currentQuestions.forEach((q, idx) => {
+        const card = document.createElement("article");
+        card.className = "q-card";
+        const chosen = userAnswers[idx];
+        const isEvaluated = (mode === "practice" && chosen !== undefined) || (mode === "exam" && examSubmitted);
+
+        let optionsHtml = `<div class="options-grid">`;
+        q.options.forEach((opt, optIdx) => {
+          let cls = "opt-btn";
+          if (isEvaluated) {
+            if (optIdx === q.answerIndex) cls += " correct";
+            else if (optIdx === chosen) cls += " wrong";
+          } else if (chosen === optIdx) {
+            cls += " selected";
+          }
+          const disabledAttr = isEvaluated ? "disabled" : "";
+          optionsHtml += `
+            <button type="button" class="${cls}" ${disabledAttr} onclick="selectOption(${idx}, ${optIdx})">
+              <span class="opt-letter">${letters[optIdx]}</span>
+              <span>${opt}</span>
+            </button>
+          `;
+        });
+        optionsHtml += `</div>`;
+
+        const expVisible = isEvaluated ? "visible" : "";
+        const statusPrefix = chosen === q.answerIndex ? "✅ Jawaban Tepat!" : (chosen !== undefined ? "❌ Kurang Tepat." : "💡 Pembahasan:");
+
+        card.innerHTML = `
+          <div class="q-meta">
+            <span class="q-num">Soal Nomor ${idx + 1}</span>
+            <span class="q-topic-tag">${q.topicLabel}</span>
+          </div>
+          <div class="q-text">${q.question}</div>
+          ${optionsHtml}
+          <div class="explanation-box ${expVisible}" id="exp-${idx}">
+            <strong>${statusPrefix} Kunci: ${letters[q.answerIndex]}</strong>
+            <div>${q.explanation}</div>
+          </div>
+        `;
+        listEl.appendChild(card);
+      });
+    }
+
+    function selectOption(qIdx, optIdx) {
+      const mode = document.getElementById("quiz-mode").value;
+      if (mode === "practice" && userAnswers[qIdx] !== undefined) return;
+      if (mode === "exam" && examSubmitted) return;
+
+      userAnswers[qIdx] = optIdx;
+
+      if (mode === "practice") {
+        stats.solved += 1;
+        if (optIdx === currentQuestions[qIdx].answerIndex) {
+          stats.correct += 1;
+        }
+        saveStats();
+      }
+      renderQuestions();
+    }
+
+    function gradeExam() {
+      if (examSubmitted) return;
+      examSubmitted = true;
+      let scoreCount = 0;
+      currentQuestions.forEach((q, idx) => {
+        if (userAnswers[idx] !== undefined) {
+          stats.solved += 1;
+          if (userAnswers[idx] === q.answerIndex) {
+            scoreCount++;
+            stats.correct += 1;
+          }
+        }
+      });
+      saveStats();
+      const nilai = Math.round((scoreCount / currentQuestions.length) * 100);
+      document.getElementById("exam-status-text").innerHTML = `🏆 Hasil Simulasi Ujian: Benar <strong>${scoreCount} dari ${currentQuestions.length}</strong> soal (Nilai: <strong>${nilai}</strong>)`;
+      renderQuestions();
+    }
+
+    function revealAllExplanations() {
+      document.querySelectorAll(".explanation-box").forEach(el => el.classList.add("visible"));
+    }
+
+    function jumpToAlgebraPractice() {
+      switchTab("latihan");
+      selectSubject("mat_aljabar");
+    }
+
+    function changeFontSize(size) {
+      document.documentElement.style.fontSize = size;
+    }
+
+    function resetProgress() {
+      stats = { solved: 0, correct: 0 };
+      saveStats();
+      alert("Riwayat progres belajar berhasil diatur ulang ke 0.");
+    }
+
+    // Initialize App
+    updateStatsUI();
+    renderSubjects();
+    generateNewQuiz();
+  </script>
+</body>
+</html>
